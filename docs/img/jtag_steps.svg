@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 200" width="960" height="200">
+<rect width="960" height="200" fill="#FFFFFF"/>
+<text x="24" y="26" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="10.5" font-weight="600" fill="#64748B" letter-spacing="1.5">JTAG 上手 · 五步</text>
+<rect x="24" y="44" width="164" height="124" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+<circle cx="48" cy="70" r="13" fill="#0284C7"/>
+<text x="48" y="75" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Helvetica Neue','Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="40" y="110" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Helvetica Neue','Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#0F172A">接线、上电</text>
+<text x="40" y="132" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Helvetica Neue','Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#475569">JTAG 排线 + USB</text>
+<text x="40" y="154" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="12" font-weight="600" fill="#D97706">1 分钟</text>
+<line x1="191" y1="106.0" x2="206" y2="106.0" stroke="#475569" stroke-width="1.2"/>
+<path d="M212 106.0L205 102.5L205 109.5Z" fill="#475569"/>
+<rect x="213" y="44" width="164" height="124" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+<circle cx="237" cy="70" r="13" fill="#0284C7"/>
+<text x="237" y="75" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Helvetica Neue','Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="229" y="110" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Helvetica Neue','Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#0F172A">装依赖</text>
+<text x="229" y="132" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Helvetica Neue','Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#475569">numpy · pyusb</text>
+<text x="229" y="154" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="12" font-weight="600" fill="#D97706">1 分钟</text>
+<line x1="380" y1="106.0" x2="395" y2="106.0" stroke="#475569" stroke-width="1.2"/>
+<path d="M401 106.0L394 102.5L394 109.5Z" fill="#475569"/>
+<rect x="402" y="44" width="164" height="124" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+<circle cx="426" cy="70" r="13" fill="#0284C7"/>
+<text x="426" y="75" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Helvetica Neue','Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="418" y="110" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Helvetica Neue','Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#0F172A">线缆授权</text>
+<text x="418" y="132" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Helvetica Neue','Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#475569">udev 规则，拔插线缆</text>
+<text x="418" y="154" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="12" font-weight="600" fill="#D97706">1 分钟</text>
+<line x1="569" y1="106.0" x2="584" y2="106.0" stroke="#475569" stroke-width="1.2"/>
+<path d="M590 106.0L583 102.5L583 109.5Z" fill="#475569"/>
+<rect x="591" y="44" width="164" height="124" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+<circle cx="615" cy="70" r="13" fill="#0284C7"/>
+<text x="615" y="75" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Helvetica Neue','Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="607" y="110" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Helvetica Neue','Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#0F172A">第一次跑脚本</text>
+<text x="607" y="132" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Helvetica Neue','Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#475569">自动烧录 + 灌权重</text>
+<text x="607" y="154" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="12" font-weight="600" fill="#D97706">约 17 分钟</text>
+<line x1="758" y1="106.0" x2="773" y2="106.0" stroke="#475569" stroke-width="1.2"/>
+<path d="M779 106.0L772 102.5L772 109.5Z" fill="#475569"/>
+<rect x="780" y="44" width="164" height="124" rx="8" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.5"/>
+<circle cx="804" cy="70" r="13" fill="#0284C7"/>
+<text x="804" y="75" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Helvetica Neue','Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="796" y="110" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Helvetica Neue','Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" font-weight="600" fill="#0F172A">出字</text>
+<text x="796" y="132" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Helvetica Neue','Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#475569">之后每次跑</text>
+<text x="796" y="154" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="12" font-weight="600" fill="#D97706">约 25 秒</text>
+<text x="24" y="188" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Helvetica Neue','Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#64748B">第 4 步只有板子刚上电时要等；板子不断电，之后每次直接从第 5 步出字。</text>
+</svg>

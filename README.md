@@ -107,6 +107,7 @@ python host/soc_generate.py --chat "请用一句话介绍一下你自己。"
 
 脚本会自动检查板卡状态，按需烧录 bitstream、加载权重，随后开始生成文本，首次运行约需一分钟。
 烧录由仓库内置的 pyjtag 完成，无需安装 Vivado。使用方法和故障排查见[使用指南](docs/usage.md)。
+没有以太网转接卡、只有一根 JTAG 线缆时，按[JTAG 图文上手](docs/jtag_quickstart.md)五步操作即可。
 
 **在仿真中运行**：预编译的整机仿真程序支持 Linux x86-64，需要 Python 3.9+ 和 NumPy：
 

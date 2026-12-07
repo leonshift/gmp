@@ -4,6 +4,7 @@
     python host/soc_generate.py "今天天气不错，我们去"
     python host/soc_generate.py --chat "请简单介绍一下你自己。"
     python host/soc_generate.py --sim "今天天气不错，我们去"
+    python host/soc_generate.py --jtag --chat "请简单介绍一下你自己。"   # 不接网线，读写也走 JTAG
 
 流程、每步要多久、出错先看什么都在 `docs/usage.md`；仿真那条在 `docs/simulation.md`。
 """
@@ -33,6 +34,8 @@ from hw_params import CPU_PERIPH_BASE, CPU_GP0                      # noqa: E402
 DATA = os.path.join(DEV.GMP, "data")
 VOCAB_DEFAULT = os.path.join(DATA, "tokenizer.json.gz")
 BIT_DEFAULT = os.path.join(DEV.GMP, "prebuilt", "bit", "top_eth.bit")
+#   JTAG host 版：同一份 SoC，主机通路换成 BSCANE2 + BscanAxiBridge（见 docs/jtag.md）
+BIT_JTAG_DEFAULT = os.path.join(DEV.GMP, "prebuilt", "bit", "top_jtag.bit")
 JTAG_DIR = os.path.join(DEV.GMP, "tools")
 sys.path.insert(0, JTAG_DIR)
 IDCODE_7K480T = 0x03751093          # 低 28 位；bit[31:28] 是版本号
@@ -471,6 +474,57 @@ def open_board(a):
     return tr, programmed
 
 
+def open_board_jtag(a):
+    """`--jtag`：读写与烧录共用一根线缆。查 IDCODE → 读 STAT 魔数，不对就烧 `--bit` → DDR 校准。"""
+    from pyjtag.fpga import read_idcode
+    try:
+        tr = DEV.JtagAxiTransport()
+    except Exception as e:
+        raise BoardNotReady(f"线缆打不开：{e}（Resource busy 多半是残留的 hw_server，杀掉再来）")
+    print(f"    线缆：firmware 0x{tr.cable.firmware_version:04x}，cpld 0x{tr.cable.cpld_version:04x}")
+    idc = read_idcode(tr.tap)
+    tr.reselect()
+    if (idc & 0x0FFFFFFF) != IDCODE_7K480T:
+        tr.close()
+        raise BoardNotReady(f"IDCODE 读到 0x{idc:08x}，不是 xc7k480t：板子没上电？JTAG 排线 / VREF？"
+                            "（软件修不了）")
+    print(f"    IDCODE 0x{idc:08x}（xc7k480t）")
+    why = "--program" if a.program else None
+    if not why and not _magic_ok(DEV.Soc(tr)):
+        why = "经 JTAG 读不到 STAT 魔数 SOC1（没烧，或烧的是 1GbE 版 / 别的设计）"
+    programmed = False
+    if why:
+        print(f"    要重烧：{why} → {a.bit}")
+        if a.no_auto:
+            tr.close()
+            raise BoardNotReady(f"--no-auto：不动手。去掉它会烧 {a.bit}")
+        if not os.path.isfile(a.bit):
+            tr.close()
+            raise BoardNotReady(f"找不到 {a.bit}（JTAG host 版的 bit，见 docs/jtag.md）")
+
+        class _Cab:                                    # _program_pyjtag 要的是 .cable / .tap
+            cable, tap = tr.cable, tr.tap
+        if not _program_pyjtag(_Cab, a.bit):
+            tr.close()
+            raise BoardNotReady("烧完 DONE 没拉起来")
+        tr.reselect()
+        programmed = True
+        time.sleep(0.5)
+        if not _magic_ok(DEV.Soc(tr)):
+            tr.close()
+            raise BoardNotReady("烧完经 JTAG 还是读不到 SOC1：这份 bit 不是 JTAG host 版？")
+    print("    板上认出这颗 SoC（经 JTAG）")
+    soc = DEV.Soc(tr)
+    t0 = time.time()
+    while not soc.stat_rd(DEV.STAT_BOARD) & 1:
+        if time.time() - t0 > 30:
+            tr.close()
+            raise BoardNotReady("DDR 两通道校准 30 秒没完成（STAT_BOARD bit0 = 0）")
+        time.sleep(0.5)
+    print("    DDR 校准完成" + (f"（等了 {time.time() - t0:.1f} s）" if time.time() - t0 > 0.5 else ""))
+    return tr, programmed
+
+
 def open_sim(a):
     """起仿真、连上、看它认不认这颗 SoC。返回 (transport, 有没有重烧)，仿真没有烧录这一步。"""
     try:
@@ -555,13 +609,15 @@ def main():
     ap.add_argument("--load-weights", action="store_true", help="不抽查，直接把整份权重灌进 DRAM")
     ap.add_argument("--nic", default=None,
                     help="接板子的那块网口；不给就取环境变量 GMP_NIC，再不给就挑本机唯一一块 link up 的实体网口")
-    ap.add_argument("--bit", default=BIT_DEFAULT,
-                    help="要烧的 bit（板上没烧 / 不是这个 SoC 时）；缺省 prebuilt/bit/top_eth.bit")
+    ap.add_argument("--jtag", action="store_true",
+                    help="不走网口，读写也经 JTAG 线缆（要 JTAG host 版 bit，缺省 prebuilt/bit/top_jtag.bit；见 docs/jtag.md）")
+    ap.add_argument("--bit", default=None,
+                    help="要烧的 bit（板上没烧 / 不是这个 SoC 时）；缺省 prebuilt/bit/top_eth.bit，--jtag 时 top_jtag.bit")
     ap.add_argument("--program", action="store_true", help="不管板上是什么，先烧一遍 --bit")
     ap.add_argument("--no-auto", action="store_true", help="板子不对时只诊断，不烧 bit、不灌权重")
     ap.add_argument("--check-only", action="store_true", help="板子与权重查完（该修的修完）就退出，不生成")
     ap.add_argument("--max-wall", type=float, default=None,
-                    help="每轮的墙钟超时（秒；缺省板上 120，仿真 7200）")
+                    help="每轮的墙钟超时（秒；缺省板上 120，--jtag 600，仿真 7200）")
     ap.add_argument("--sim", action="store_true",
                     help="不接板子，在 prebuilt/sim/ 的整机仿真上跑（慢，见 docs/simulation.md）")
     ap.add_argument("--sim-sock", default=None,
@@ -571,10 +627,14 @@ def main():
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
     if a.max_wall is None:
-        a.max_wall = 7200.0 if a.sim else 120.0
+        a.max_wall = 7200.0 if a.sim else 600.0 if a.jtag else 120.0
     if a.sim and a.program:
         ap.error("--sim 下没有烧录这一步（仿真里就是这颗 SoC）")
-    if not a.sim and not a.dry_run:
+    if a.sim and a.jtag:
+        ap.error("--sim 与 --jtag 二选一")
+    if a.bit is None:
+        a.bit = BIT_JTAG_DEFAULT if a.jtag else BIT_DEFAULT
+    if not a.sim and not a.dry_run and not a.jtag:
         a.nic = pick_nic(a.nic)
         #   拿 CAP_NET_RAW 要换个进程重跑，趁分词还没开始
         reexec_with_cap_net_raw(sys.argv[1:])
@@ -623,6 +683,9 @@ def main():
     if a.sim:
         print("── 仿真 ──")
         tr, programmed = open_sim(a)
+    elif a.jtag:
+        print("── 板子（JTAG）──")
+        tr, programmed = open_board_jtag(a)
     else:
         print("── 板子 ──")
         tr, programmed = open_board(a)

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 413" width="640" height="413">
+<rect width="640" height="413" rx="10" fill="#0F172A"/>
+<rect width="640" height="34" rx="10" fill="#1E293B"/>
+<rect y="24" width="640" height="10" fill="#1E293B"/>
+<circle cx="20" cy="17.0" r="6" fill="#F87171"/>
+<circle cx="40" cy="17.0" r="6" fill="#FBBF24"/>
+<circle cx="60" cy="17.0" r="6" fill="#4ADE80"/>
+<text x="320.0" y="22.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Inter','Helvetica Neue','Noto Sans CJK SC','Source Han Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#94A3B8" text-anchor="middle">第一次跑：自动烧录 + 灌权重（约 17 分钟）</text>
+<text x="20" y="68.0" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="14" font-weight="400" fill="#E2E8F0" xml:space="preserve"><tspan fill="#FBBF24">$ </tspan>tools/jtag_quickstart.sh</text>
+<text x="20" y="111.4" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="14" font-weight="700" fill="#7DD3FC" xml:space="preserve">== 4/5 烧录 + 灌权重</text>
+<text x="20" y="133.1" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="14" font-weight="400" fill="#E2E8F0" xml:space="preserve">── 板子（JTAG）──</text>
+<text x="20" y="154.8" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="14" font-weight="400" fill="#E2E8F0" xml:space="preserve">    IDCODE 0x23751093（xc7k480t）</text>
+<text x="20" y="176.5" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="14" font-weight="400" fill="#FDBA74" xml:space="preserve">    要重烧：经 JTAG 读不到 STAT 魔数 SOC1 → prebuilt/bit/top_jtag.bit</text>
+<text x="20" y="198.2" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="14" font-weight="400" fill="#4ADE80" xml:space="preserve">    pyjtag 烧 top_jtag.bit：DONE=1，13 s</text>
+<text x="20" y="219.9" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="14" font-weight="400" fill="#4ADE80" xml:space="preserve">    板上认出这颗 SoC（经 JTAG）</text>
+<text x="20" y="241.6" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="14" font-weight="400" fill="#4ADE80" xml:space="preserve">    DDR 校准完成（等了 1.0 s）</text>
+<text x="20" y="263.3" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="14" font-weight="400" fill="#FDBA74" xml:space="preserve">    权重抽查 16/16 处不一致（刚重烧过，DRAM 随 MIG 复位丢了）</text>
+<text x="20" y="285.0" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="14" font-weight="400" fill="#E2E8F0" xml:space="preserve">── 整份重灌权重（762 MiB，JTAG 灌整份要几十分钟）──</text>
+<text x="20" y="306.7" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="14" font-weight="400" fill="#94A3B8" xml:space="preserve">      … 158 MiB（0.77 MB/s，还要约 13 分钟）</text>
+<text x="20" y="328.4" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="14" font-weight="400" fill="#94A3B8" xml:space="preserve">      …</text>
+<text x="20" y="350.1" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="14" font-weight="400" fill="#94A3B8" xml:space="preserve">      … 762 MiB（0.77 MB/s，还要约 0 分钟）</text>
+<text x="20" y="371.8" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="14" font-weight="400" fill="#4ADE80" xml:space="preserve">    权重 761.7 MiB 灌完，16.4 分钟</text>
+<text x="20" y="393.5" font-family="'SFMono-Regular','JetBrains Mono',Menlo,Consolas,'Liberation Mono','Noto Sans Mono CJK SC','Noto Sans CJK SC',monospace" font-size="14" font-weight="400" fill="#4ADE80" xml:space="preserve">    灌完再抽查 16 处一致</text>
+</svg>

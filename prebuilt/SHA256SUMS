@@ -1,3 +1,4 @@
 09a7f687178d9e45e548b199d7c727c7d47dbf45b1fe5134e2af1b9bb00ef225  ./bit/top_eth.bit
 0a721614ffc2f9bfcdd294491de68b182a6a4c6c785ced7f6b2f33dacc61b265  ./sim/VSocCosimTop
 7486781ad365b2cb14a122ae4c7d0a4cc8c328d2ec7df6ec1f209c85bd03fe82  ./sim/cpu_boot_rom.hex
+cd54c625a5ee958a110be836e530505b1d75be31ebf5ff5604db5c5a0df65f29  ./bit/top_jtag.bit

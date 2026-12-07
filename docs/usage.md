@@ -2,7 +2,7 @@
 
 本文讲怎么把板子跑起来生成文字：一条命令的最短路径、这条命令替你做了哪些事、每步要多久、
 结果不对时先看什么。环境准备在 [`setup.md`](setup.md)，手上没有板子时看
-[`simulation.md`](simulation.md)。
+[`simulation.md`](simulation.md)，只有 JTAG 线缆、不接网线时看 [`jtag.md`](jtag.md)。
 
 **文档模式**：操作步骤。
 

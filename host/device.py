@@ -2,6 +2,7 @@
 """设备访问层：一根 AXI-Lite 读写板子或仿真。
 
     EthAxiTransport   到板子，经 1GbE
+    JtagAxiTransport  到板子，经 JTAG 线缆（JTAG host 版 bitstream 的 BscanAxiBridge）
     SimSockTransport  到仿真，经 unix socket，另有直接读写 DRAM 模型的后门
     Soc               架在读写之上：控制寄存器、CPU、批量搬运 DRAM、状态
 """
@@ -79,6 +80,61 @@ class EthAxiTransport:
 
     def close(self):
         self.dev.close()
+
+
+# ══════════════════════════════════════════════════════════════════════════
+# transport：JTAG（Platform Cable USB II → BSCANE2 USER1 → BscanAxiBridge → AXI4-Lite）
+# ══════════════════════════════════════════════════════════════════════════
+
+PYJTAG_DIR = os.path.join(GMP, "tools")
+
+
+class JtagAxiTransport:
+    """经 JTAG 线缆读写板子。只对 JTAG host 版的 bitstream 有用（1GbE 版没有这座桥）。
+
+    同一根线缆既用来烧 bit 也用来读写：烧完要 `reselect()` 把 IR 选回 USER1。
+    写走 burst（不采 TDO，12 MHz 档），读走 burst（采 TDO，6 MHz 档）；整份权重
+    灌一遍是几十分钟这个量级。
+    """
+
+    name = "jtag"
+    load_hint = "JTAG 灌整份要几十分钟"
+    burst_ok = True
+    reliable = True
+
+    def __init__(self):
+        if PYJTAG_DIR not in sys.path:
+            sys.path.insert(0, PYJTAG_DIR)
+        from pyjtag import XpcCable, Tap, BscanAxi
+        self._BscanAxi = BscanAxi
+        self.cable = XpcCable()
+        self.tap = Tap(self.cable)
+        self.axi = BscanAxi(self.tap)
+
+    def reselect(self):
+        """IDCODE / 烧录会改 IR，之后要重新选中 USER1 链。"""
+        self.axi = self._BscanAxi(self.tap)
+
+    def write32(self, addr, data):
+        self.axi.write32(addr & 0xFFFFFFFF, data & 0xFFFFFFFF)
+
+    def write32_many(self, items, verify=True):
+        self.axi.write32_many([(a & 0xFFFFFFFF, d & 0xFFFFFFFF) for a, d in items], verify=verify)
+
+    def write_burst(self, addr, words):
+        self.axi.write_burst(addr & 0xFFFFFFFF, [w & 0xFFFFFFFF for w in words])
+
+    def read_burst(self, addr, n):
+        return self.axi.read_burst(addr & 0xFFFFFFFF, n)
+
+    def read32(self, addr):
+        return self.axi.read32(addr & 0xFFFFFFFF)
+
+    def read32_many(self, addrs, gap=1):
+        return self.axi.read32_many([a & 0xFFFFFFFF for a in addrs])
+
+    def close(self):
+        self.cable.close()
 
 
 # ══════════════════════════════════════════════════════════════════════════
